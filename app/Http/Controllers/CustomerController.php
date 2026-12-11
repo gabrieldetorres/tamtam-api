@@ -46,9 +46,9 @@ class CustomerController extends Controller
     }
 
     /** PATCH /api/v1/customers/{id}/archive */
-    public function archive(string $id): JsonResponse
+    public function archive(Request $request, string $id): JsonResponse
     {
-        $this->service->archive($id);
+        $this->service->archive($id, $this->userId($request));
 
         return response()->json(null, 204);
     }
