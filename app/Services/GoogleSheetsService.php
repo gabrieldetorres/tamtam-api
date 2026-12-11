@@ -15,27 +15,36 @@ class GoogleSheetsService
     private Sheets $sheets;
 
     public function __construct()
-    {
-        $credentialsPath = config('services.google_sheets.credentials_path');
+{
+    $credentialsPath = config('services.google_sheets.credentials_path');
 
-        if (!$credentialsPath || !file_exists($credentialsPath)) {
-            throw new RuntimeException(
-                'Google Sheets credentials file was not found.'
-            );
-        }
-
-        $client = new Client();
-
-        $client->setAuthConfig($credentialsPath);
-        $client->setScopes([
-            Sheets::SPREADSHEETS,
-        ]);
-
-        $client->setApplicationName('TamTam POS');
-
-        $this->sheets = new Sheets($client);
+    if (!$credentialsPath) {
+        throw new RuntimeException(
+            'Google Sheets credentials path is not configured.'
+        );
     }
 
+    // Resolve relative paths from the Laravel project root.
+    $isAbsolutePath = str_starts_with($credentialsPath, '/')
+        || preg_match('/^[A-Za-z]:[\/\\\\]/', $credentialsPath);
+
+    if (!$isAbsolutePath) {
+        $credentialsPath = base_path($credentialsPath);
+    }
+
+    if (!is_file($credentialsPath)) {
+        throw new RuntimeException(
+            'Google Sheets credentials file was not found.'
+        );
+    }
+
+    $client = new Client();
+    $client->setAuthConfig($credentialsPath);
+    $client->setScopes([Sheets::SPREADSHEETS]);
+    $client->setApplicationName('TamTam POS');
+
+    $this->sheets = new Sheets($client);
+}
     public function export(string $from,string $to,array $values): 
     array {
         
