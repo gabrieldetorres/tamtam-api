@@ -3,12 +3,17 @@
 namespace App\Services;
 
 use App\Models\Customer;
+use App\Repositories\AuditLogRepository;
 use App\Repositories\CustomerRepository;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 
 class CustomerService
 {
-    public function __construct(private CustomerRepository $customers) {}
+    public function __construct(
+        private CustomerRepository $customers,
+        private AuditLogRepository $audit,
+    ) {}
 
     public function search(?string $term): Collection
     {
@@ -28,8 +33,12 @@ class CustomerService
         ]);
     }
 
-    public function archive(string $id): void
+    public function archive(string $id, string $userId): void
     {
-        $this->customers->archive($this->customers->findActive($id));
+        DB::transaction(function () use ($id, $userId) {
+            $customer = $this->customers->findActive($id);
+            $this->customers->archive($customer);
+            $this->audit->record('customer archived', $customer->name, $userId);
+        });
     }
 }
