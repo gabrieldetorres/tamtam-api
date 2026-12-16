@@ -14,7 +14,7 @@ class Item extends Model
 
     protected $table = 'items';
 
-    protected $fillable = ['item', 'qty', 'unit', 'archived'];
+    protected $fillable = ['item', 'qty', 'unit', 'category', 'archived'];
 
     protected function casts(): array
     {

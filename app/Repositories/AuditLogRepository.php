@@ -12,7 +12,7 @@ class AuditLogRepository
         AuditLog::create(['kind' => $kind, 'detail' => $detail, 'user_id' => $userId]);
     }
 
-    public function latest(int $limit = 200): Collection
+    public function latest(int $limit = 30): Collection
     {
         return AuditLog::query()->orderByDesc('created_at')->orderByDesc('id')->limit($limit)->get();
     }

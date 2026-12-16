@@ -23,6 +23,7 @@ class IngredientController extends Controller
             'item' => ['required', 'string', 'max:100'],
             'qty' => ['nullable', 'numeric', 'min:0', 'max:99999999999'],
             'unit' => ['nullable', 'string', 'max:20'],
+            'category' => ['nullable', 'string', 'max:50'],
         ]);
 
         return response()->json(['data' => $this->service->create($data)], 201);
@@ -35,6 +36,7 @@ class IngredientController extends Controller
             'item' => ['sometimes', 'required', 'string', 'max:100'],
             'qty' => ['sometimes', 'required', 'numeric', 'min:0', 'max:99999999999'],
             'unit' => ['sometimes', 'nullable', 'string', 'max:20'],
+            'category' => ['sometimes', 'nullable', 'string', 'max:50'],
         ]);
 
         return response()->json(['data' => $this->service->update($id, $data, $this->userId($request))]);
