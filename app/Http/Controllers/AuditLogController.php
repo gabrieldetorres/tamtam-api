@@ -12,7 +12,7 @@ class AuditLogController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $limit = $request->validate(['limit' => ['nullable', 'integer', 'min:1', 'max:500']])['limit'] ?? 200;
+        $limit = $request->validate(['limit' => ['nullable', 'integer', 'min:1', 'max:30']])['limit'] ?? 30;
 
         return response()->json(['data' => $this->audit->latest((int) $limit)]);
     }

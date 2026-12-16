@@ -26,10 +26,13 @@ class IngredientService
 
     public function create(array $data): Item
     {
+        $category = isset($data['category']) ? trim((string) $data['category']) : '';
+
         return $this->ingredients->create([
             'item' => trim($data['item']),
             'qty' => $data['qty'] ?? 0,
             'unit' => isset($data['unit']) ? trim($data['unit']) : null,
+            'category' => $category !== '' ? $category : null,
         ]);
     }
 
@@ -43,6 +46,10 @@ class IngredientService
             }
             if (array_key_exists('unit', $data) && $data['unit'] !== null) {
                 $data['unit'] = trim($data['unit']);
+            }
+            if (array_key_exists('category', $data)) {
+                $cat = $data['category'] !== null ? trim((string) $data['category']) : '';
+                $data['category'] = $cat !== '' ? $cat : null;
             }
 
             $oldQty = $item->qty;
