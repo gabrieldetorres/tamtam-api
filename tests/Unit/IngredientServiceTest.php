@@ -65,4 +65,32 @@ class IngredientServiceTest extends TestCase
         $this->service->update('i-1', ['qty' => 12], 'user-1');
         $this->addToAssertionCount(1);
     }
+
+    public function test_creating_an_ingredient_stores_its_trimmed_category(): void
+    {
+        $this->ingredients->shouldReceive('create')
+            ->once()
+            ->with([
+                'item' => 'Matcha Powder',
+                'qty' => 500,
+                'unit' => 'g',
+                'category' => 'Powder',
+            ])
+            ->andReturn((new Item)->forceFill([
+                'id' => 'i-2',
+                'item' => 'Matcha Powder',
+                'qty' => 500,
+                'unit' => 'g',
+                'category' => 'Powder',
+            ]));
+
+        $created = $this->service->create([
+            'item' => ' Matcha Powder ',
+            'qty' => 500,
+            'unit' => ' g ',
+            'category' => ' Powder ',
+        ]);
+
+        $this->assertSame('Powder', $created->category);
+    }
 }
